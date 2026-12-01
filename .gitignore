@@ -1,0 +1,82 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Cloudtop Airlock-generated uv.lock files (never commit internal mirror URLs)
+uv.lock
+**/uv.lock
+
+# Local environment variables & secrets (only .env.example is committed)
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.*
+**/.env.local
+!.env.example
+!**/.env.example
+
+# Service account keys, credentials & private keys
+*.key
+*.pem
+*.p12
+*.pkcs12
+*service_account*.json
+*service-account*.json
+*sa-key*.json
+credentials.json
+client_secrets.json
+**/credentials.json
+**/client_secrets.json
+
+# Local SQLite databases & caches
+*.db
+**/*.db
+*.sqlite3
+**/*.sqlite3
+*.db-journal
+**/*.db-journal
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local AI workspace config, cookies & private docs
+*cookies*
+.notebooklm/
+/AGENTS.md
+/GEMINI.md
+/CLAUDE.md
+.gemini/
+.agents/
+_agents/
+.claude/
+.cursor/
+.codex/
+docs/guides/
+docs/url-manifests/

@@ -1,0 +1,19 @@
+# Keep local environments, secrets, databases, caches, and tests out of Cloud Build uploads
+.git/
+.gitignore
+.venv/
+venv/
+uv.lock
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+*.db-journal
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+tests/
+e2e_tests/

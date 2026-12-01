@@ -1,0 +1,43 @@
+name: AI Spec-Driven Apps CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_EXCLUDE_NEWER: "2026-11-26T00:00:00Z"
+
+jobs:
+  stride-ci:
+    name: Stride Lint, Backend, E2E, Frontend & Boundary Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: astral-sh/setup-uv@e58605a97ab6d3fb4baa0c4a8f1f41a25b7d549d # v5.3.1
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Sync Stride environment
+        run: uv sync --directory apps/stride --group dev
+      - name: Lint Stride Python code (ruff)
+        run: uv run --no-sync --directory apps/stride ruff check stride tests e2e_tests
+      - name: Check Cloud Run deploy script syntax
+        run: bash -n apps/stride/deploy/deploy_cloud_run.sh
+      - name: Run Stride frontend ES-module tests
+        run: node --test "apps/stride/static/js/tests/*.test.mjs"
+      - name: Run Stride backend and E2E pytest suites
+        run: uv run --no-sync --directory apps/stride pytest -q
+      - name: Run repository boundary guards
+        run: uv run --no-sync --directory apps/stride pytest -q ../../tests/test_repo_boundary.py
